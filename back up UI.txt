@@ -1,0 +1,704 @@
+return (
+    <>
+      <link
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        rel="stylesheet"
+      />
+      <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+        rel="stylesheet"
+      />
+
+      <style jsx>{`
+        * {
+          font-family: 'Poppins', sans-serif !important;
+        }
+        
+        .app-container {
+          min-height: 100vh;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+          padding: 2rem 0;
+          position: relative;
+          overflow: hidden;
+        }
+        
+        .floating-shapes {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+          z-index: 0;
+        }
+        
+        .shape {
+          position: absolute;
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: 50%;
+          animation: float 6s ease-in-out infinite;
+        }
+        
+        .shape:nth-child(1) {
+          width: 80px;
+          height: 80px;
+          top: 20%;
+          left: 10%;
+          animation-delay: 0s;
+        }
+        
+        .shape:nth-child(2) {
+          width: 60px;
+          height: 60px;
+          top: 60%;
+          right: 10%;
+          animation-delay: 2s;
+        }
+        
+        .shape:nth-child(3) {
+          width: 100px;
+          height: 100px;
+          bottom: 20%;
+          left: 20%;
+          animation-delay: 4s;
+        }
+        
+        @keyframes float {
+          0%, 100% { 
+            transform: translateY(0px) rotate(0deg); 
+          }
+          50% { 
+            transform: translateY(-20px) rotate(180deg); 
+          }
+        }
+        
+        .converter-card, .chart-card, .history-card {
+          background: rgba(255, 255, 255, 0.95);
+          backdrop-filter: blur(20px);
+          border-radius: 24px;
+          box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+          overflow: hidden;
+          position: relative;
+          z-index: 10;
+          animation: slideInUp 0.8s ease-out;
+          margin-bottom: 2rem;
+        }
+        
+        .converter-card::before, .chart-card::before, .history-card::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          height: 4px;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .converter-card:hover, .chart-card:hover, .history-card:hover {
+          transform: translateY(-8px);
+          box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+        
+        @keyframes slideInUp {
+          from {
+            opacity: 0;
+            transform: translateY(50px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+        
+        .card-title {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          font-weight: 700;
+          font-size: 2.5rem;
+          margin-bottom: 0.5rem;
+          animation: pulse 2s ease-in-out infinite alternate;
+          text-align: center;
+        }
+        
+        .section-title {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          font-weight: 600;
+          font-size: 1.8rem;
+          margin-bottom: 1rem;
+          text-align: center;
+        }
+        
+        @keyframes pulse {
+          0% { opacity: 0.8; }
+          100% { opacity: 1; }
+        }
+        
+        .subtitle {
+          color: #6c757d;
+          font-weight: 300;
+          font-size: 1.1rem;
+          text-align: center;
+          margin-bottom: 2rem;
+        }
+        
+        .form-floating {
+          position: relative;
+          margin-bottom: 1.5rem;
+        }
+        
+        .form-control, .form-select {
+          border-radius: 16px !important;
+          border: 2px solid rgba(102, 126, 234, 0.2) !important;
+          padding: 1.2rem 1rem !important;
+          font-size: 1.1rem !important;
+          transition: all 0.3s ease !important;
+          background: rgba(255, 255, 255, 0.8) !important;
+          backdrop-filter: blur(10px);
+          height: auto !important;
+        }
+        
+        .form-control:focus, .form-select:focus {
+          border-color: #667eea !important;
+          background: rgba(255, 255, 255, 0.95) !important;
+          box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.15) !important;
+          transform: translateY(-2px);
+        }
+        
+        .form-floating > label {
+          color: #667eea !important;
+          font-weight: 500 !important;
+          padding: 1rem !important;
+        }
+        
+        .currency-row {
+          position: relative;
+        }
+        
+        .swap-btn {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 10;
+          background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+          border: none;
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
+          color: white;
+          font-size: 1.2rem;
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .swap-btn:hover {
+          transform: translate(-50%, -50%) rotate(180deg) scale(1.1);
+          box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .convert-btn, .chart-toggle-btn, .clear-btn {
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          border: none;
+          border-radius: 16px;
+          padding: 1rem 2rem;
+          font-size: 1.2rem;
+          font-weight: 600;
+          color: white;
+          transition: all 0.3s ease;
+          position: relative;
+          overflow: hidden;
+          width: 100%;
+          margin: 1rem 0;
+        }
+        
+        .clear-btn {
+          background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+          padding: 0.5rem 1rem;
+          font-size: 1rem;
+          margin: 0.5rem 0;
+        }
+        
+        .convert-btn::before, .chart-toggle-btn::before, .clear-btn::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: -100%;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+          transition: left 0.5s;
+        }
+        
+        .convert-btn:hover::before, .chart-toggle-btn:hover::before, .clear-btn:hover::before {
+          left: 100%;
+        }
+        
+        .convert-btn:hover, .chart-toggle-btn:hover, .clear-btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .convert-btn:active, .chart-toggle-btn:active, .clear-btn:active {
+          transform: translateY(0px);
+        }
+        
+        .convert-btn:disabled, .chart-toggle-btn:disabled {
+          opacity: 0.7;
+          cursor: not-allowed;
+        }
+        
+        .result-card {
+          background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+          border-radius: 20px;
+          padding: 2rem;
+          color: white;
+          text-align: center;
+          margin-top: 2rem;
+          transform: scale(0);
+          opacity: 0;
+          transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .result-card.show {
+          transform: scale(1);
+          opacity: 1;
+        }
+        
+        .result-amount {
+          font-size: 3rem;
+          font-weight: 700;
+          margin-bottom: 0.5rem;
+          text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .result-currency {
+          font-size: 1.5rem;
+          font-weight: 400;
+          opacity: 0.9;
+        }
+        
+        .currency-info {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          background: rgba(255, 255, 255, 0.2);
+          border-radius: 12px;
+          padding: 1rem;
+          margin-top: 1rem;
+        }
+        
+        .rate-info {
+          font-size: 0.9rem;
+          font-weight: 500;
+        }
+        
+        .loading-overlay {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(255, 255, 255, 0.9);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          border-radius: 24px;
+          z-index: 20;
+        }
+        
+        .spinner {
+          width: 40px;
+          height: 40px;
+          border: 4px solid rgba(102, 126, 234, 0.3);
+          border-top: 4px solid #667eea;
+          border-radius: 50%;
+          animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+        
+        .swap-btn-mobile {
+          background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+          border: none;
+          border-radius: 25px;
+          padding: 0.75rem 1.5rem;
+          color: white;
+          font-weight: 500;
+          transition: all 0.3s ease;
+          margin-bottom: 1rem;
+        }
+        
+        .swap-btn-mobile:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 20px rgba(240, 147, 251, 0.4);
+        }
+        
+        .history-item {
+          background: rgba(102, 126, 234, 0.05);
+          border-radius: 12px;
+          padding: 1rem;
+          margin-bottom: 0.5rem;
+          border-left: 4px solid #667eea;
+          transition: all 0.3s ease;
+        }
+        
+        .history-item:hover {
+          background: rgba(102, 126, 234, 0.1);
+          transform: translateX(5px);
+        }
+        
+        .history-meta {
+          font-size: 0.85rem;
+          color: #6c757d;
+        }
+        
+        .history-conversion {
+          font-weight: 600;
+          color: #495057;
+          margin: 0.25rem 0;
+        }
+        
+        .chart-container {
+          height: 300px;
+          margin: 1rem 0;
+        }
+        
+        .no-data {
+          text-align: center;
+          color: #6c757d;
+          font-style: italic;
+          padding: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+          .card-title {
+            font-size: 2rem;
+          }
+          
+          .section-title {
+            font-size: 1.5rem;
+          }
+          
+          .result-amount {
+            font-size: 2.5rem;
+          }
+          
+          .converter-card, .chart-card, .history-card {
+            margin: 1rem;
+            border-radius: 20px;
+          }
+          
+          .chart-container {
+            height: 250px;
+          }
+        }
+        
+        .bounce-in {
+          animation: bounceIn 0.6s ease-out;
+        }
+        
+        @keyframes bounceIn {
+          0% {
+            opacity: 0;
+            transform: scale(0.3);
+          }
+          50% {
+            opacity: 1;
+            transform: scale(1.05);
+          }
+          70% {
+            transform: scale(0.9);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+      `}</style>
+
+      <div className="app-container">
+        <div className="floating-shapes">
+          <div className="shape"></div>
+          <div className="shape"></div>
+          <div className="shape"></div>
+        </div>
+
+        <div className="container">
+          <div className="row justify-content-center">
+            {/* Main Converter */}
+            <div className="col-lg-6 col-md-8 col-12">
+              <div className="converter-card">
+                {loading && (
+                  <div className="loading-overlay">
+                    <div className="spinner"></div>
+                  </div>
+                )}
+
+                <div className="card-body p-4">
+                  <h1 className="card-title">
+                    <button>
+                      <FontAwesomeIcon icon={faMoneyBillWave} style={{ marginRight: '8px' }} />
+                      Convert Currency
+                    </button>
+                  </h1>
+                  <p className="subtitle">Convert currencies in real-time with live exchange rates</p>
+
+                  {/* Amount Input */}
+                  <div className="form-floating">
+                    <input
+                      type="number"
+                      className="form-control"
+                      id="amount"
+                      placeholder="Enter amount"
+                      value={amount}
+                      onChange={e => setAmount(e.target.value)}
+                      min="0"
+                      step="0.01"
+                    />
+                    <label htmlFor="amount">
+                      <i className="fas fa-dollar-sign me-2"></i>Amount
+                    </label>
+                  </div>
+
+                  {/* Currency Selection */}
+                  <div className="row currency-row">
+                    <div className="col-md-6 mb-3">
+                      <div className="form-floating">
+                        <select
+                          className="form-select"
+                          id="fromCurrency"
+                          value={fromCurrency}
+                          onChange={e => setFromCurrency(e.target.value)}
+                        >
+                          {Object.keys(rates).map(currency => (
+                            <option key={currency} value={currency}>
+                              {currency} - {getCurrencyName(currency)}
+                            </option>
+                          ))}
+                        </select>
+                        <label htmlFor="fromCurrency">
+                          <FontAwesomeIcon icon={faCoins} style={{ marginRight: '8px' }} />
+                          From
+                        </label>
+                      </div>
+                    </div>
+
+                    <div className="col-md-6 mb-3">
+                      <div className="form-floating">
+                        <select
+                          className="form-select"
+                          id="toCurrency"
+                          value={toCurrency}
+                          onChange={e => setToCurrency(e.target.value)}
+                        >
+                          {Object.keys(rates).map(currency => (
+                            <option key={currency} value={currency}>
+                              {currency} - {getCurrencyName(currency)}
+                            </option>
+                          ))}
+                        </select>
+                        <label htmlFor="toCurrency">
+                          <FontAwesomeIcon icon={faCoins} style={{ marginRight: '8px' }} />
+                          To
+                        </label>
+                      </div>
+                    </div>
+
+                    {/* Swap Button for Desktop */}
+                    <button
+                      className="swap-btn d-none d-md-block"
+                      onClick={swapCurrencies}
+                      title="Swap currencies"
+                    >
+                      <FontAwesomeIcon icon={faExchangeAlt} style={{ marginRight: '8px' }} />
+                      Swap
+                    </button>
+                  </div>
+
+                  {/* Swap Button for Mobile */}
+                  <div className="d-md-none text-center">
+                    <button
+                      className="btn swap-btn-mobile"
+                      onClick={swapCurrencies}
+                    >
+                      <FontAwesomeIcon icon={faExchangeAlt} style={{ margin: '8px' }} />
+                      Swap
+                    </button>
+                  </div>
+
+                  {/* Convert Button */}
+                  <button
+                    className="btn convert-btn"
+                    onClick={convert}
+                    disabled={converting || loading}
+                  >
+                    {converting ? (
+                      <>
+                        <i className="fas fa-spinner fa-spin me-2"></i>Converting...
+                      </>
+                    ) : (
+                      <>
+                        <FontAwesomeIcon icon={faSyncAlt} style={{ marginRight: '8px' }} />Convert Currency
+                      </>
+                    )}
+                  </button>
+
+                  {/* Result Card */}
+                  {result && (
+                    <div className={`result-card show bounce-in`}>
+                      <div className="result-amount">{formatNumber(result)}</div>
+                      <div className="result-currency">{toCurrency}</div>
+                      <div className="currency-info">
+                        <span className="rate-info">
+                          1 {fromCurrency} = {(rates[toCurrency] || 1).toFixed(4)} {toCurrency}
+                        </span>
+                        <small>Live Rate</small>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Chart Toggle */}
+                  {conversionHistory.length > 0 && (
+                    <button
+                      className="btn chart-toggle-btn"
+                      onClick={() => setShowChart(!showChart)}
+                    >
+                      <FontAwesomeIcon icon={showChart ? faEyeSlash : faChartLine} className="me-2" />
+                      {showChart ? 'Hide Chart' : 'Show Chart'}
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+
+            {/* Chart Section */}
+            {showChart && conversionHistory.length > 0 && (
+              <div className="col-lg-6 col-md-8 col-12">
+                <div className="chart-card">
+                  <div className="card-body p-4">
+                    <h2 className="section-title">
+                      <FontAwesomeIcon ic
+                        className="me-2"
+                      />
+                      Conversion History
+                    </h2>
+                    <p className="subtitle">Visual representation of your recent conversions</p>
+
+                    <div className="chart-container">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <AreaChart data={chartData}>
+                          <defs>
+                            <linearGradient id="colorRate" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="5%" stopColor="#667eea" stopOpacity={0.8} />
+                              <stop offset="95%" stopColor="#667eea" stopOpacity={0.1} />
+                            </linearGradient>
+                          </defs>
+                          <CartesianGrid strokeDasharray="3 3" stroke="rgba(102, 126, 234, 0.1)" />
+                          <XAxis
+                            dataKey="time"
+                            tick={{ fontSize: 12, fill: '#6c757d' }}
+                            stroke="#6c757d"
+                          />
+                          <YAxis
+                            tick={{ fontSize: 12, fill: '#6c757d' }}
+                            stroke="#6c757d"
+                          />
+                          <Tooltip
+                            contentStyle={{
+                              background: 'rgba(255, 255, 255, 0.95)',
+                              border: '1px solid rgba(102, 126, 234, 0.2)',
+                              borderRadius: '12px',
+                              boxShadow: '0 4px 12px rgba(0, 0, 0, 0.1)'
+                            }}
+                            formatter={(value, name) => [
+                              name === 'rate' ? `${value.toFixed(4)}` : `${value.toFixed(2)}`,
+                              name === 'rate' ? 'Exchange Rate' : name === 'amount' ? 'Amount' : 'Result'
+                            ]}
+                            labelFormatter={(label) => `Time: ${label}`}
+                          />
+                          <Area
+                            type="monotone"
+                            dataKey="rate"
+                            stroke="#667eea"
+                            strokeWidth={3}
+                            fillOpacity={1}
+                            fill="url(#colorRate)"
+                          />
+                        </AreaChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* History Section */}
+            {conversionHistory.length > 0 && (
+              <div className="col-lg-6 col-md-8 col-12">
+                <div className="history-card">
+                  <div className="card-body p-4">
+                    <div className="d-flex justify-content-between align-items-center mb-3">
+                      <h2 className="section-title mb-0">
+                        <FontAwesomeIcon icon={faClockRotateLeft} style={{ marginRight: '8px' }} />Recent Conversions
+                      </h2>
+                      <button
+                        className="btn clear-btn"
+                        onClick={clearHistory}
+                        style={{ width: 'auto' }}
+                      >
+                        <FontAwesomeIcon icon={faDumpster} style={{ marginRight: '8px' }} />Clear
+                      </button>
+                    </div>
+
+                    <div style={{ maxHeight: '400px', overflowY: 'auto' }}>
+                      {conversionHistory.map((entry) => (
+                        <div key={entry.id} className="history-item">
+                          <div className="history-meta">
+                            {entry.timestamp}
+                          </div>
+                          <div className="history-conversion">
+                            {formatNumber(entry.amount)} {entry.fromCurrency} → {formatNumber(entry.result)} {entry.toCurrency}
+                          </div>
+                          <div className="history-meta">
+                            Rate: 1 {entry.fromCurrency} = {entry.rate.toFixed(4)} {entry.toCurrency}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* No History Message */}
+            {conversionHistory.length === 0 && (
+              <div className="col-lg-6 col-md-8 col-12">
+                <div className="history-card">
+                  <div className="card-body p-4">
+                    <h2 className="section-title">
+                      <FontAwesomeIcon icon={faClockRotateLeft} style={{ marginRight: '8px' }} />
+                      From Conversion History
+                    </h2>
+                    <div className="no-data">
+                      <i className="fas fa-chart-line fa-3x mb-3" style={{ color: '#dee2e6' }}></i>
+                      <p>No conversions yet. Start converting to see your history and charts!</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </>
+  );
